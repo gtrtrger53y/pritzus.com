@@ -2,269 +2,41 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>⚠️ STOP ⚠️ pritzus.com</title>
-<meta name="description" content="You should not be here.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pritzus.com</title>
+<meta name="description" content="This is pritzus. Are you happy?">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@600;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Bangers&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; }
+  html, body { height: 100%; }
   body {
-    font-family: 'Inter', system-ui, sans-serif;
     background: #111; color: #fff;
-    display: flex; align-items: center; justify-content: center;
-    text-align: center;
-    -webkit-tap-highlight-color: transparent;
+    font-family: 'Bangers', system-ui, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 24px; padding: 24px; text-align: center;
   }
-  body.alarm { animation: alarm 0.5s steps(2) infinite; }
-  @keyframes alarm { 0% { background: #b00000; } 50% { background: #111; } }
-
-  .tape {
-    position: fixed; left: -10%; width: 120%; height: 46px;
-    background: repeating-linear-gradient(45deg, #ffd400 0 30px, #111 30px 60px);
-    z-index: 0; opacity: .9;
+  h1 {
+    font-size: clamp(40px, 11vw, 84px); letter-spacing: 2px; line-height: 1;
+    color: #ffd400; text-shadow: 4px 4px 0 #e00000;
+    animation: pop .6s cubic-bezier(.2,1.8,.4,1) both;
   }
-  .tape.top { top: 4%; transform: rotate(-4deg); }
-  .tape.bottom { bottom: 4%; transform: rotate(3deg); }
-  .tape span {
-    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-    font-family: 'Bangers', cursive; font-size: 26px; letter-spacing: 3px; color: #111;
-    text-shadow: 0 0 6px #ffd400, 0 0 6px #ffd400;
-  }
-
-  #stage { position: relative; z-index: 2; width: min(92vw, 640px); padding: 20px; }
-
-  .big {
-    font-family: 'Bangers', cursive;
-    font-size: clamp(54px, 15vw, 120px);
-    line-height: .95; letter-spacing: 2px;
-    color: #ffd400;
-    text-shadow: 4px 4px 0 #e00000, 8px 8px 0 #000;
-    animation: popIn .5s cubic-bezier(.2,1.8,.4,1) both, wobble 1.2s ease-in-out .5s infinite;
-  }
-  .mid {
-    font-family: 'Bangers', cursive;
-    font-size: clamp(30px, 8vw, 56px);
-    letter-spacing: 1px; margin-top: 18px;
-    text-shadow: 3px 3px 0 #000;
-    animation: popIn .5s cubic-bezier(.2,1.8,.4,1) both;
-  }
-  .small { font-size: clamp(16px, 4.2vw, 20px); margin-top: 14px; opacity: .9; animation: fadeUp .6s ease both; }
-
-  .emoji { font-size: clamp(60px, 18vw, 110px); display: inline-block; animation: spinPop .7s cubic-bezier(.2,1.8,.4,1) both, bob 1s ease-in-out .7s infinite; }
-
-  .buttons { display: flex; gap: 16px; justify-content: center; margin-top: 30px; flex-wrap: wrap; align-items: center; }
-  button {
-    font-family: 'Bangers', cursive; font-size: 30px; letter-spacing: 2px;
-    border: 4px solid #000; border-radius: 16px; padding: 12px 34px;
-    cursor: pointer; box-shadow: 6px 6px 0 #000;
-    transition: transform .15s, box-shadow .15s;
-    animation: popIn .5s cubic-bezier(.2,1.8,.4,1) both;
-  }
-  button:active { transform: translate(4px,4px); box-shadow: 2px 2px 0 #000; }
-  .yes { background: #ff3b3b; color: #fff; }
-  .no  { background: #2ee66b; color: #000; animation: popIn .5s cubic-bezier(.2,1.8,.4,1) both, pulse 1s ease-in-out .5s infinite; }
-
-  .shake { animation: shake .4s linear infinite; }
-
-  @keyframes popIn { 0% { transform: scale(0) rotate(-12deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
-  @keyframes wobble { 0%,100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(3deg) scale(1.06); } }
-  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: .9; transform: none; } }
-  @keyframes spinPop { 0% { transform: scale(0) rotate(-360deg); } 100% { transform: scale(1) rotate(0); } }
-  @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
-  @keyframes shake {
-    0% { transform: translate(0,0); } 20% { transform: translate(-6px,4px); } 40% { transform: translate(6px,-4px); }
-    60% { transform: translate(-4px,-6px); } 80% { transform: translate(4px,6px); } 100% { transform: translate(0,0); }
-  }
-
-  /* flying "WHOA"s */
-  .whoa {
-    position: fixed; z-index: 1; pointer-events: none;
-    font-family: 'Bangers', cursive; color: #ffd400;
-    text-shadow: 3px 3px 0 #e00000, 5px 5px 0 #000;
-    animation: whoaFly 1.4s cubic-bezier(.2,1.6,.4,1) forwards;
-  }
-  @keyframes whoaFly {
-    0% { transform: scale(0) rotate(var(--r)); opacity: 0; }
-    30% { transform: scale(1.3) rotate(var(--r)); opacity: 1; }
-    80% { opacity: 1; }
-    100% { transform: scale(1) rotate(var(--r)) translateY(-40px); opacity: 0; }
-  }
-
-  /* eyes-cover curtain */
-  .curtain { position: fixed; top: 0; bottom: 0; width: 50%; background: #000; z-index: 5; transition: transform 1.2s cubic-bezier(.7,0,.2,1); }
-  .curtain.l { left: 0; } .curtain.r { right: 0; }
-  .curtain.open.l { transform: translateX(-100%); } .curtain.open.r { transform: translateX(100%); }
-
   .frame {
-    margin: 0 auto; width: min(70vw, 300px);
-    border: 14px solid #8b5a2b; outline: 6px solid #d4a64a; border-radius: 4px;
-    box-shadow: 0 0 60px rgba(255,212,0,.6);
-    animation: zoomReveal 1.5s cubic-bezier(.2,1.4,.4,1) both;
+    width: min(70vw, 320px);
+    border: 12px solid #8b5a2b; outline: 5px solid #d4a64a;
+    animation: pop .6s cubic-bezier(.2,1.8,.4,1) .2s both;
   }
   .frame img { display: block; width: 100%; }
-  @keyframes zoomReveal { 0% { transform: scale(.2) rotate(20deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
-
-  .counter { font-family: 'Bangers', cursive; font-size: clamp(120px, 40vw, 260px); color: #ffd400; text-shadow: 6px 6px 0 #e00000; animation: popIn .4s cubic-bezier(.2,1.8,.4,1) both; }
-
-  .confetti { position: fixed; top: -20px; width: 12px; height: 18px; z-index: 6; pointer-events: none; animation: fall linear forwards; }
-  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
-
-  .restart { background: #fff; color: #000; font-size: 22px; padding: 8px 22px; margin-top: 24px; }
+  h2 {
+    font-size: clamp(34px, 9vw, 64px); letter-spacing: 2px;
+    animation: pop .6s cubic-bezier(.2,1.8,.4,1) .9s both, wobble 1.4s ease-in-out 1.5s infinite;
+  }
+  @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes wobble { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 </style>
 </head>
 <body>
-  <div class="tape top"><span>⚠ DANGER ⚠ PRITZUS ZONE ⚠ DANGER ⚠ PRITZUS ZONE ⚠</span></div>
-  <div class="tape bottom"><span>⚠ GO BACK ⚠ GO BACK ⚠ GO BACK ⚠ GO BACK ⚠</span></div>
-  <div id="stage"></div>
-
-<script>
-const stage = document.getElementById('stage');
-const body = document.body;
-
-// The "are you sure?" pages. Add more here to make the chain longer.
-const warnings = [
-  { emoji: '😱', big: 'WHOA WHOA WHOA!', mid: 'What are you doing here?!', small: 'Are you sure you want to see this?', yes: 'Yes', no: 'No' },
-  { emoji: '🚨', big: 'ARE YOU SURE?', mid: "If you're a Yid, this is TERRIBLE for you.", small: 'Like, really terrible.', yes: 'Yes', no: 'No' },
-  { emoji: '🙈', big: 'STOP!!!', mid: 'This is SERIOUS pritzus.', small: 'Your rebbe would faint. Literally faint.', yes: 'Still yes', no: 'Okay no' },
-  { emoji: '👵', big: 'THINK OF YOUR BUBBY', mid: 'What would she say?!', small: 'She is crying right now. Somewhere. Because of you.', yes: 'Yes 😬', no: 'No 🥺' },
-  { emoji: '📖', big: 'YOU COULD BE LEARNING', mid: 'There is a whole Gemara waiting for you.', small: 'Bitul Torah alert 🚨🚨🚨', yes: 'I know. Yes.', no: 'Fine, no' },
-  { emoji: '🫣', big: 'LAST CHANCE!!!', mid: 'Once you see it, you can NEVER unsee it.', small: 'We are not responsible. At all.', yes: 'SHOW ME', no: 'NOOO', runaway: true },
-];
-
-let step = 0;
-
-function whoaBurst(n = 8) {
-  for (let i = 0; i < n; i++) {
-    setTimeout(() => {
-      const w = document.createElement('div');
-      w.className = 'whoa';
-      w.textContent = ['WHOA!', 'WHOA', 'WHOA!!', 'NO!', 'STOP!'][Math.floor(Math.random() * 5)];
-      w.style.fontSize = (28 + Math.random() * 40) + 'px';
-      w.style.left = (Math.random() * 80) + 'vw';
-      w.style.top = (Math.random() * 85) + 'vh';
-      w.style.setProperty('--r', (Math.random() * 50 - 25) + 'deg');
-      body.appendChild(w);
-      setTimeout(() => w.remove(), 1500);
-    }, i * 110);
-  }
-}
-
-function vibrate(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
-
-function showWarning() {
-  const w = warnings[step];
-  body.classList.toggle('alarm', step >= 1);
-  stage.className = step >= 3 ? 'shake' : '';
-  stage.innerHTML = `
-    <div class="emoji">${w.emoji}</div>
-    <div class="big">${w.big}</div>
-    <div class="mid">${w.mid}</div>
-    <div class="small">${w.small}</div>
-    <div class="buttons">
-      <button class="no" id="no">${w.no}</button>
-      <button class="yes" id="yes">${w.yes}</button>
-    </div>`;
-  whoaBurst(6 + step * 2);
-  vibrate([100, 50, 100]);
-
-  const yes = document.getElementById('yes');
-  const no = document.getElementById('no');
-  no.onclick = goodJob;
-
-  // Each step the "No" button grows and "Yes" shrinks
-  no.style.fontSize = (30 + step * 4) + 'px';
-  yes.style.fontSize = Math.max(16, 30 - step * 3) + 'px';
-
-  if (w.runaway) {
-    // Yes button dodges the first few attempts
-    let dodges = 0;
-    const dodge = (e) => {
-      if (dodges >= 3) return;
-      e.preventDefault(); e.stopPropagation();
-      dodges++;
-      yes.style.position = 'fixed';
-      yes.style.left = (10 + Math.random() * 60) + 'vw';
-      yes.style.top = (15 + Math.random() * 65) + 'vh';
-      yes.textContent = ['Nope 😂', 'Too slow!', 'One more try...'][dodges - 1];
-      whoaBurst(3);
-    };
-    yes.addEventListener('pointerdown', dodge);
-    yes.onclick = () => { if (dodges >= 3) next(); };
-  } else {
-    yes.onclick = next;
-  }
-}
-
-function next() {
-  step++;
-  if (step < warnings.length) showWarning();
-  else countdown();
-}
-
-function countdown() {
-  stage.className = '';
-  body.classList.add('alarm');
-  stage.innerHTML = `<div class="mid">Okay... we warned you.</div><div class="small">Covering your eyes in...</div><div class="counter" id="c">3</div>`;
-  let n = 3;
-  const t = setInterval(() => {
-    n--;
-    if (n === 0) { clearInterval(t); reveal(); return; }
-    const c = document.getElementById('c');
-    c.textContent = n; c.style.animation = 'none'; c.offsetHeight; c.style.animation = '';
-    vibrate(150);
-  }, 900);
-}
-
-function reveal() {
-  body.classList.remove('alarm');
-  const l = document.createElement('div'); l.className = 'curtain l';
-  const r = document.createElement('div'); r.className = 'curtain r';
-  body.append(l, r);
-  stage.innerHTML = `
-    <div class="frame"><img src="mona-lisa.jpg" alt="The Mona Lisa"></div>
-    <div class="mid" style="animation-delay:1.6s">THIS IS A WOMAN.</div>
-    <div class="big" style="font-size:clamp(48px,13vw,96px);animation-delay:2.4s,2.9s">PRITZUS!!! 😱</div>
-    <div class="buttons"><button class="restart" style="animation-delay:3.2s" onclick="restart()">Do teshuva (start over)</button></div>`;
-  setTimeout(() => { l.classList.add('open'); r.classList.add('open'); }, 300);
-  setTimeout(() => { whoaBurst(16); vibrate([200, 100, 200, 100, 400]); body.classList.add('alarm'); }, 2400);
-  setTimeout(() => { l.remove(); r.remove(); }, 2000);
-}
-
-function goodJob() {
-  body.classList.remove('alarm');
-  stage.className = '';
-  stage.innerHTML = `
-    <div class="emoji">🏆</div>
-    <div class="big" style="color:#2ee66b">GOOD JOB!</div>
-    <div class="mid">You passed the test.</div>
-    <div class="small">Your bubby is so proud. Now go learn some Gemara. 📖</div>
-    <div class="buttons"><button class="restart" onclick="restart()">Start over</button></div>`;
-  confetti();
-}
-
-function confetti() {
-  const colors = ['#ffd400', '#2ee66b', '#3bb2ff', '#ff3b3b', '#ffffff'];
-  for (let i = 0; i < 120; i++) {
-    const c = document.createElement('div');
-    c.className = 'confetti';
-    c.style.left = Math.random() * 100 + 'vw';
-    c.style.background = colors[i % colors.length];
-    c.style.animationDuration = (2 + Math.random() * 2.5) + 's';
-    c.style.animationDelay = Math.random() * 0.8 + 's';
-    body.appendChild(c);
-    setTimeout(() => c.remove(), 5500);
-  }
-}
-
-function restart() {
-  document.querySelectorAll('.curtain,.confetti').forEach(e => e.remove());
-  step = 0;
-  showWarning();
-}
-
-showWarning();
-</script>
+  <h1>THIS IS PRITZUS.</h1>
+  <div class="frame"><img src="mona-lisa.jpg" alt="The Mona Lisa"></div>
+  <h2>ARE YOU HAPPY? 😐</h2>
 </body>
 </html>
