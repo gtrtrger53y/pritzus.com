@@ -20,15 +20,9 @@
     color: #ffd400; text-shadow: 4px 4px 0 #e00000;
     animation: pop .6s cubic-bezier(.2,1.8,.4,1) both;
   }
-  .frame {
-    width: min(70vw, 320px);
-    border: 12px solid #8b5a2b; outline: 5px solid #d4a64a;
-    animation: pop .6s cubic-bezier(.2,1.8,.4,1) .2s both;
-  }
-  .frame img { display: block; width: 100%; }
   h2 {
     font-size: clamp(34px, 9vw, 64px); letter-spacing: 2px;
-    animation: pop .6s cubic-bezier(.2,1.8,.4,1) .9s both, wobble 1.4s ease-in-out 1.5s infinite;
+    animation: pop .6s cubic-bezier(.2,1.8,.4,1) .6s both, wobble 1.4s ease-in-out 1.2s infinite;
   }
   @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   @keyframes wobble { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
@@ -36,7 +30,6 @@
 </head>
 <body>
   <h1>THIS IS PRITZUS.</h1>
-  <div class="frame"><img src="mona-lisa.jpg" alt="The Mona Lisa"></div>
   <h2>ARE YOU HAPPY? 😐</h2>
 </body>
 </html>
