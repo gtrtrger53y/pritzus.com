@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pritzus.com</title>
-<meta name="description" content="This is pritzus. Are you happy?">
+<meta name="description" content="I can't believe you came to pritzus.com. Wow.">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Bangers&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,12 +24,15 @@
     font-size: clamp(34px, 9vw, 64px); letter-spacing: 2px;
     animation: pop .6s cubic-bezier(.2,1.8,.4,1) .6s both, wobble 1.4s ease-in-out 1.2s infinite;
   }
+  .wow { color: #fff; animation: pop .6s cubic-bezier(.2,1.8,.4,1) .7s both; }
+  .shame { color: #ff3b3b; animation: pop .6s cubic-bezier(.2,1.8,.4,1) 1.4s both, wobble 1.4s ease-in-out 2s infinite; }
   @keyframes pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   @keyframes wobble { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 </style>
 </head>
 <body>
-  <h1>THIS IS PRITZUS.</h1>
-  <h2>ARE YOU HAPPY? 😐</h2>
+  <h1>I CAN'T BELIEVE YOU CAME TO PRITZUS.COM</h1>
+  <h2 class="wow">WOW. 😐</h2>
+  <h2 class="shame">YOU SHOULD BE ASHAMED OF YOURSELF.</h2>
 </body>
 </html>
